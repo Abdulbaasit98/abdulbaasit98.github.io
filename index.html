@@ -195,11 +195,12 @@
 
       <div class="card">
         <h3><a href="https://github.com/Abdulbaasit98/rag-cv-papers">RAG retrieval baseline over CV papers</a></h3>
-        <p>Retrieval over 14 computer vision papers with 120-word chunks and 30-word overlap, compared on 52 hand-written questions: TF-IDF and a from-scratch BM25. Claude answers from the top passages with bracketed citations. A faithfulness check splits each answer into claims and checks them against the cited passages. Embedding-based retrieval is the next step.</p>
+        <p>Retrieval over 14 computer vision papers with 120-word chunks and 30-word overlap, compared on 52 hand-written questions: TF-IDF and a from-scratch BM25. A LangGraph agent grades the retrieved passages and rewrites the query when they are not enough. Claude answers from the top passages with bracketed citations. A faithfulness check splits each answer into claims and checks them against the cited passages. Embedding-based retrieval is the next step.</p>
         <div class="metric">Paper-level Recall@5: TF-IDF 0.94, BM25 0.96.</div>
         <div class="metric">Chunk-level Recall@5: TF-IDF 0.56, BM25 0.60. Finding the right passage is still the hard part.</div>
+        <div class="metric">LangGraph agent (TF-IDF with grade and rewrite): chunk-level Recall@5 0.67 vs 0.56 one-shot. It found the evidence in 6 questions the one-shot retriever missed and missed none it found. Small question set, so a point estimate.</div>
         <div class="metric">Faithfulness on a 12-question sample: 97% of factual claims supported by their cited passages (same-family model as judge; small sample).</div>
-        <div class="tags"><span class="tag">Python</span><span class="tag">TF-IDF</span><span class="tag">BM25</span><span class="tag">RAG</span><span class="tag">Claude API</span><span class="tag">Retrieval evaluation</span></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">TF-IDF</span><span class="tag">BM25</span><span class="tag">RAG</span><span class="tag">LangGraph</span><span class="tag">Claude API</span><span class="tag">Retrieval evaluation</span></div>
       </div>
 
       <div class="card">
@@ -315,7 +316,7 @@
     <div class="skills">
       <span>Python</span><span>PyTorch</span><span>Ultralytics YOLO</span><span>ByteTrack</span>
       <span>ONNX Runtime</span><span>TensorRT (FP16)</span><span>OpenCV</span><span>FastAPI</span>
-      <span>Docker</span><span>GitHub Actions</span><span>RAG</span><span>Streamlit</span>
+      <span>Docker</span><span>GitHub Actions</span><span>RAG</span><span>LangGraph</span><span>Streamlit</span>
       <span>3D Gaussian Splatting</span><span>Point clouds</span>
     </div>
   </div>
