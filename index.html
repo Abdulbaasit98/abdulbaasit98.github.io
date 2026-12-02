@@ -192,10 +192,11 @@
 
       <div class="card">
         <h3><a href="https://github.com/Abdulbaasit98/rag-cv-papers">RAG retrieval baseline over CV papers</a></h3>
-        <p>TF-IDF retrieval over 14 computer vision papers, with 120-word chunks and 30-word overlap, evaluated on 52 hand-written questions. Embedding-based retrieval and answer generation are in progress.</p>
-        <div class="metric">Paper-level Recall@5 0.94, MRR 0.89.</div>
-        <div class="metric">Chunk-level Recall@5 0.56: finding the right passage is the hard part.</div>
-        <div class="tags"><span class="tag">Python</span><span class="tag">TF-IDF</span><span class="tag">RAG</span><span class="tag">Retrieval evaluation</span></div>
+        <p>Retrieval over 14 computer vision papers with 120-word chunks and 30-word overlap, compared on 52 hand-written questions: TF-IDF and a from-scratch BM25. Claude answers from the top passages with bracketed citations. A faithfulness check splits each answer into claims and checks them against the cited passages. Embedding-based retrieval is the next step.</p>
+        <div class="metric">Paper-level Recall@5: TF-IDF 0.94, BM25 0.96.</div>
+        <div class="metric">Chunk-level Recall@5: TF-IDF 0.56, BM25 0.60. Finding the right passage is still the hard part.</div>
+        <div class="metric">Faithfulness on a 12-question sample: 97% of factual claims supported by their cited passages (same-family model as judge; small sample).</div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">TF-IDF</span><span class="tag">BM25</span><span class="tag">RAG</span><span class="tag">Claude API</span><span class="tag">Retrieval evaluation</span></div>
       </div>
 
     </div>
