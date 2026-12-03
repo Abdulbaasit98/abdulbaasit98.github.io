@@ -205,9 +205,9 @@
 
       <div class="card">
         <h3>Industrial anomaly detection: PatchCore-style memory bank (in progress)</h3>
-        <p>Practice project on MVTec AD. Patch features are stored in a memory bank and each test image is scored by its most anomalous patch. The current version uses random subsampling instead of greedy coreset selection and a YOLOv8n backbone instead of the paper's Wide-ResNet-50.</p>
-        <div class="metric">Bottle category smoke test (83 test images): image AUROC 1.00, pixel AUROC 0.986.</div>
-        <div class="metric">These numbers come from a fallback backbone and one category, so they are not comparable to published PatchCore results. The full benchmark is still in progress.</div>
+        <p>Practice project on MVTec AD. Patch features from an ImageNet-pretrained Wide-ResNet-50-2 are stored in a memory bank, and each test image is scored by its most anomalous patch. The current version uses random subsampling instead of greedy coreset selection.</p>
+        <div class="metric">Bottle category (83 test images), Wide-ResNet-50-2 backbone, 50k-patch bank, 256 px input: image AUROC 1.00, pixel AUROC 0.987.</div>
+        <div class="metric">Only the bottle category has been run so far, and the coreset variant is not finished. These numbers are not a full MVTec AD benchmark and should not be compared with published PatchCore results. The remaining categories are still in progress.</div>
         <div class="tags"><span class="tag">Anomaly detection</span><span class="tag">MVTec AD</span><span class="tag">PyTorch</span><span class="tag">Industrial vision</span></div>
       </div>
 
