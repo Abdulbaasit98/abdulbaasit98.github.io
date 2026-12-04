@@ -96,9 +96,42 @@
     .fade-up, .reveal { opacity: 1; transform: none; }
     .chart .bar-fill { width: var(--w); }
   }
+
+  [data-theme="light"] {
+    --bg: #f6f8fb; --panel: #ffffff; --line: #dbe2ea; --text: #17212b;
+    --muted: #586674; --accent: #1f6feb; --accent-2: #1a7f37;
+  }
+  [data-theme="light"] #bg, [data-theme="light"] #cloud { opacity: 0.35; }
+  [data-theme="light"] .card.reveal.in:hover { box-shadow: 0 10px 30px rgba(31, 111, 235, 0.12); }
+  body { transition: background-color 0.3s ease, color 0.3s ease; }
+  .toolbar { position: fixed; top: 14px; right: 14px; z-index: 50; display: flex; gap: 8px; }
+  .toolbar button {
+    font: inherit; font-size: 0.85rem; cursor: pointer; color: var(--text);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+  }
+  .toolbar button:hover { border-color: var(--accent); }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; }
+  .stat b { display: block; font-size: 1.05rem; color: var(--accent-2); font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 0.8rem; color: var(--muted); }
+  .group-title { font-size: 1.05rem; color: var(--muted); margin: 34px 0 14px; letter-spacing: 0.02em; }
+  .group-title:first-of-type { margin-top: 0; }
 </style>
+<script>
+  // Theme before first paint: saved choice, else the system setting. Storage can be unavailable.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 </head>
 <body>
+<div class="toolbar">
+  <button id="langBtn" type="button" aria-label="Switch language">한국어</button>
+  <button id="themeBtn" type="button" aria-label="Toggle light and dark mode">☀️ Light</button>
+</div>
 
 <header class="hero">
   <canvas id="bg" aria-hidden="true"></canvas>
@@ -107,12 +140,15 @@
   <div class="wrap">
     <img class="avatar fade-up" src="data:image/jpeg;base64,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" alt="Abdulvosit Abduganiev" width="112" height="112">
     <h1 class="fade-up">Abdulvosit Abduganiev</h1>
-    <div class="role fade-up d1">M.S. Candidate · AI / Computer Vision Engineer</div>
-    <p class="intro fade-up d2">
-      I build computer vision systems from model to deployment: detection and tracking with YOLOv8,
-      ONNX and TensorRT inference, and serving APIs. My research is in 3D Gaussian Splatting at
-      Seoul National University of Science and Technology (SeoulTech).
-    </p>
+    <div class="role fade-up d1" data-ko="석사과정 · AI / 컴퓨터 비전 엔지니어">M.S. Candidate · AI / Computer Vision Engineer</div>
+    <p class="intro fade-up d2" data-ko="탐지·추적(YOLOv8), ONNX·TensorRT 추론 최적화, 서빙 API까지 컴퓨터 비전 시스템을 모델부터 배포까지 만듭니다. 서울과학기술대학교에서 3D Gaussian Splatting을 연구하고 있습니다.">I build computer vision systems from model to deployment: detection and tracking with YOLOv8, ONNX and TensorRT inference, and serving APIs. My research is in 3D Gaussian Splatting at Seoul National University of Science and Technology (SeoulTech).</p>
+    <div class="stats fade-up d2">
+      <div class="stat"><b>0.974</b><span data-ko="MVTec AD 15/15 평균 AUROC">MVTec AD 15/15 mean AUROC</span></div>
+      <div class="stat"><b>11.5×</b><span data-ko="TensorRT FP16 가속, 정확도 유지">TensorRT FP16 speed-up, same mAP</span></div>
+      <div class="stat"><b>0.56 → 0.67</b><span data-ko="RAG 에이전트 Recall@5">RAG agent Recall@5</span></div>
+      <div class="stat"><b>M.S. 2027</b><span data-ko="2027년 2월 졸업 예정">Graduating Feb 2027</span></div>
+      <div class="stat"><b>3</b><span data-ko="언어: 우즈베크어·한국어·영어">Languages: Uzbek · Korean · English</span></div>
+    </div>
     <div class="links">
       <a href="https://github.com/Abdulbaasit98">GitHub</a>
       <a href="https://www.linkedin.com/in/abdulvosit-abduganiev-619764203/">LinkedIn</a>
@@ -125,108 +161,105 @@
 
 <section>
   <div class="wrap">
-        <h2>Projects</h2>
+        <h2 data-ko="프로젝트">Projects</h2>
+        <h3 class="group-title" data-ko="비전·검사">Vision &amp; Inspection</h3>
     <div class="grid">
-
       <div class="card">
-        <h3><a href="https://github.com/Abdulbaasit98/anomaly-mvtec">Finding surface defects without defect labels (PatchCore-style, MVTec AD)</a></h3>
-        <p>Practice project on MVTec AD. Patch features from an ImageNet-pretrained Wide-ResNet-50-2 are stored in a memory bank, and each test image is scored by its most anomalous patch. The current version uses random subsampling instead of greedy coreset selection.</p>
+        <h3><a href="https://github.com/Abdulbaasit98/anomaly-mvtec" data-ko="결함 레이블 없이 제품 표면 결함 찾기 (PatchCore 방식, MVTec AD)">Finding surface defects without defect labels (PatchCore-style, MVTec AD)</a></h3>
+        <p data-ko="정상 이미지만으로 결함을 찾는 이상탐지. ImageNet 사전학습 Wide-ResNet-50-2의 패치 특징을 메모리 뱅크에 저장하고, 가장 이상한 패치 점수로 이미지를 판정합니다. coreset 대신 무작위 샘플링을 사용했습니다.">Practice project on MVTec AD. Patch features from an ImageNet-pretrained Wide-ResNet-50-2 are stored in a memory bank, and each test image is scored by its most anomalous patch. The current version uses random subsampling instead of greedy coreset selection.</p>
         <div class="metric">All 15 MVTec AD categories, Wide-ResNet-50-2 backbone, 50k-patch bank, 256 px input: mean image AUROC 0.974, mean pixel AUROC 0.978. Image AUROC rounds to 1.000 on bottle, hazelnut, leather and tile.</div>
         <div class="metric">Weakest case: screw (image AUROC 0.858), where parts appear at many rotations and defects are small. The memory bank uses random subsampling instead of greedy coreset selection, so the numbers are close to, but not directly comparable with, published PatchCore results.</div>
         <div class="tags"><span class="tag">Anomaly detection</span><span class="tag">MVTec AD</span><span class="tag">PyTorch</span><span class="tag">Industrial vision</span></div>
       </div>
-
       <div class="card">
-        <h3><a href="https://github.com/Abdulbaasit98/yolov8-onnx-tensorrt">YOLOv8 → ONNX & TensorRT</a></h3>
-        <p>Exported YOLOv8n to ONNX and a TensorRT FP16 engine, then benchmarked accuracy and GPU latency on COCO val2017 (5,000 images).</p>
-        <div class="metric">TensorRT FP16: 0.65 ms per image, 11.5× faster than PyTorch FP32 (7.47 ms) and 4.2× faster than ONNX Runtime CUDA (2.70 ms).</div>
-        <div class="metric">mAP50-95 0.3733 vs 0.3738 for FP32, a loss of 0.0005. Measured on NVIDIA L4.</div>
-        <div class="tags"><span class="tag">TensorRT</span><span class="tag">ONNX Runtime</span><span class="tag">YOLOv8</span><span class="tag">Benchmark</span></div>
-      </div>
-
-      <div class="card">
-        <h3><a href="https://github.com/Abdulbaasit98/rag-cv-papers">RAG retrieval baseline over CV papers</a></h3>
-        <p>Retrieval over 14 computer vision papers with 120-word chunks and 30-word overlap, compared on 52 hand-written questions: TF-IDF and a from-scratch BM25. A LangGraph agent grades the retrieved passages and rewrites the query when they are not enough. Claude answers from the top passages with bracketed citations. A faithfulness check splits each answer into claims and checks them against the cited passages. Embedding-based retrieval is the next step.</p>
-        <div class="metric">Paper-level Recall@5: TF-IDF 0.94, BM25 0.96.</div>
-        <div class="metric">Chunk-level Recall@5: TF-IDF 0.56, BM25 0.60. Finding the right passage is still the hard part.</div>
-        <div class="metric">LangGraph agent (TF-IDF with grade and rewrite): chunk-level Recall@5 0.67 vs 0.56 one-shot. It found the evidence in 6 questions the one-shot retriever missed and missed none it found. Small question set, so a point estimate.</div>
-        <div class="metric">Faithfulness on a 12-question sample: 97% of factual claims supported by their cited passages (same-family model as judge; small sample).</div>
-        <div class="tags"><span class="tag">Python</span><span class="tag">TF-IDF</span><span class="tag">BM25</span><span class="tag">RAG</span><span class="tag">LangGraph</span><span class="tag">Claude API</span><span class="tag">Retrieval evaluation</span></div>
-      </div>
-
-      <div class="card">
-        <h3><a href="https://github.com/Abdulbaasit98/job-fit-studio">job-fit-studio: job-fit analyzer with an evidence gate</a></h3>
-        <p>Builds a capability corpus from my resume, documents and GitHub repos, then scores each job posting by requirement coverage. Drafts a cover letter only when coverage passes the threshold, and saves it as a Gmail draft.</p>
-        <div class="metric">Below the threshold, it lists the missing requirements instead of writing an application.</div>
-        <div class="metric">59 tests. Ingestion, TF-IDF matching, LLM-grounded drafting (Claude or a local Ollama model) and Gmail draft creation are implemented.</div>
-        <div class="tags"><span class="tag">RAG</span><span class="tag">TF-IDF</span><span class="tag">Claude API</span><span class="tag">Ollama</span><span class="tag">Gmail API</span><span class="tag">Streamlit</span></div>
-      </div>
-
-      <div class="card">
-        <h3><a href="https://github.com/Abdulbaasit98/yolov8-serving">YOLOv8 Detection Service</a></h3>
-        <p>FastAPI service: upload an image, get back boxes, classes and confidences. Dockerized, with 7 pytest tests and a GitHub Actions workflow that builds the image and runs a smoke test.</p>
-        <div class="metric">Bundled bus image returns 5 detections (1 bus, 4 people). Uploads over 10 MB get 413, undecodable files get 400.</div>
-        <div class="metric">Docker build and smoke test pass in GitHub Actions. CPU only so far; the GPU path is set up but not measured.</div>
-        <div class="tags"><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">pytest</span></div>
-      </div>
-
-      <div class="card">
-        <h3><a href="https://github.com/Abdulbaasit98/diabetes-risk-predictor">Diabetes Risk Predictor: MLOps service</a></h3>
-        <p>Took a notebook model to a served API. Training and serving share one preprocessing pipeline, which prevents training/serving skew. Pydantic validates every request before it reaches the model.</p>
-        <div class="metric">10-test suite, with CI/CD on GitHub Actions. Model metrics are saved to metrics.json and checked by tests.</div>
-        <div class="tags"><span class="tag">scikit-learn</span><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span></div>
-      </div>
-
-      <div class="card">
-        <h3><a href="https://github.com/Abdulbaasit98/yolov8-tracking">Person Tracking with ByteTrack</a></h3>
-        <p>Detects and tracks people in video with YOLOv8n and ByteTrack. Evaluated on MOT17-02 (600 dense frames) with motmetrics, then a sweep of six ByteTrack settings.</p>
+        <h3><a href="https://github.com/Abdulbaasit98/yolov8-tracking" data-ko="ByteTrack 보행자 추적">Person Tracking with ByteTrack</a></h3>
+        <p data-ko="YOLOv8n과 ByteTrack으로 영상 속 사람을 탐지·추적하고, MOT17-02(600프레임)에서 motmetrics로 평가한 뒤 ByteTrack 설정 6개를 비교했습니다.">Detects and tracks people in video with YOLOv8n and ByteTrack. Evaluated on MOT17-02 (600 dense frames) with motmetrics, then a sweep of six ByteTrack settings.</p>
         <div class="metric">Default ByteTrack: MOTA 15.6%, IDF1 26.4%, 46 ID switches. Runs at 13.7 FPS on CPU.</div>
         <div class="metric">Best sweep setting: IDF1 28.0%, 36 ID switches, but MOTA 15.3%. Filtering to visibility ≥ 0.5 lifts MOTA to 28.5%.</div>
         <div class="metric">Not comparable to the MOT17 leaderboard, because this uses its own detector instead of the public detections.</div>
         <video class="demo" src="https://github.com/Abdulbaasit98/yolov8-tracking/raw/main/docs/people_tracked.mp4" autoplay muted loop playsinline controls aria-label="Person tracking demo with YOLOv8 and ByteTrack"></video>
         <div class="tags"><span class="tag">ByteTrack</span><span class="tag">MOT17</span><span class="tag">motmetrics</span></div>
       </div>
-
       <div class="card">
-        <h3><a href="https://github.com/Abdulbaasit98/traffic-switch">Traffic Congestion Detection</a></h3>
-        <p>Watches several intersection cameras with one YOLOv8 detector and points it at the most congested one. Congested means many vehicles that barely move.</p>
+        <h3><a href="https://github.com/Abdulbaasit98/traffic-switch" data-ko="교통 정체 감지">Traffic Congestion Detection</a></h3>
+        <p data-ko="여러 교차로 카메라를 하나의 YOLOv8 탐지기로 감시하고, 차량이 많으면서 거의 움직이지 않는 가장 정체된 카메라에 탐지를 집중합니다.">Watches several intersection cameras with one YOLOv8 detector and points it at the most congested one. Congested means many vehicles that barely move.</p>
         <div class="metric">Density from background subtraction and contour counting, flow from optical flow, priority = density × (1 − flow).</div>
         <div class="metric">Found and fixed a bug where a stopped car vanished from the count after 8 frames. It now stays counted for about 1,000 frames. 8 tests, including a regression test.</div>
         <div class="tags"><span class="tag">YOLOv8</span><span class="tag">OpenCV</span><span class="tag">Optical flow</span><span class="tag">Scheduling</span></div>
       </div>
-
+    </div>
+    <h3 class="group-title" data-ko="모델 최적화·서빙">Model Optimization &amp; Serving</h3>
+    <div class="grid">
       <div class="card">
-        <h3><a href="https://github.com/Abdulbaasit98/shortform-harness">Short-form Video Generation Harness</a></h3>
-        <p>A reusable two-phase pipeline. It turns reference videos into a style profile, then generates vertical videos that follow that profile. Each output is checked by a structural diff and an LLM referee, and failures are retried with revision instructions.</p>
-        <div class="metric">Cut timings come from PySceneDetect measurements. The LLM only fills in what cannot be measured.</div>
-        <div class="metric">Swap the reference videos and re-run the analysis, and generation adapts with no code changes.</div>
-        <div class="tags"><span class="tag">Gemini API</span><span class="tag">LLM-as-judge</span><span class="tag">ffmpeg</span><span class="tag">PySceneDetect</span></div>
+        <h3><a href="https://github.com/Abdulbaasit98/yolov8-onnx-tensorrt" data-ko="YOLOv8 → ONNX & TensorRT">YOLOv8 → ONNX & TensorRT</a></h3>
+        <p data-ko="YOLOv8n을 ONNX와 TensorRT FP16 엔진으로 변환하고, COCO val2017(5,000장)에서 정확도와 GPU 지연 시간을 측정했습니다.">Exported YOLOv8n to ONNX and a TensorRT FP16 engine, then benchmarked accuracy and GPU latency on COCO val2017 (5,000 images).</p>
+        <div class="metric">TensorRT FP16: 0.65 ms per image, 11.5× faster than PyTorch FP32 (7.47 ms) and 4.2× faster than ONNX Runtime CUDA (2.70 ms).</div>
+        <div class="metric">mAP50-95 0.3733 vs 0.3738 for FP32, a loss of 0.0005. Measured on NVIDIA L4.</div>
+        <div class="tags"><span class="tag">TensorRT</span><span class="tag">ONNX Runtime</span><span class="tag">YOLOv8</span><span class="tag">Benchmark</span></div>
       </div>
-
       <div class="card">
-        <h3><a href="https://github.com/Abdulbaasit98/rnn-mlflow">Character-level RNN, LSTM and GRU comparison</a></h3>
-        <p>Trained character-level RNN, LSTM and GRU models in PyTorch and tracked every run with MLflow.</p>
-        <div class="metric">LSTM perplexity 4.97 vs RNN 5.60.</div>
-        <div class="metric">31 automated tests.</div>
-        <div class="tags"><span class="tag">PyTorch</span><span class="tag">MLflow</span><span class="tag">RNN</span><span class="tag">LSTM</span><span class="tag">GRU</span></div>
+        <h3><a href="https://github.com/Abdulbaasit98/yolov8-serving" data-ko="YOLOv8 탐지 서비스">YOLOv8 Detection Service</a></h3>
+        <p data-ko="이미지를 올리면 박스·클래스·신뢰도를 돌려주는 FastAPI 서비스. Docker로 패키징하고 pytest 7개와 이미지 빌드·스모크 테스트를 하는 GitHub Actions를 구성했습니다.">FastAPI service: upload an image, get back boxes, classes and confidences. Dockerized, with 7 pytest tests and a GitHub Actions workflow that builds the image and runs a smoke test.</p>
+        <div class="metric">Bundled bus image returns 5 detections (1 bus, 4 people). Uploads over 10 MB get 413, undecodable files get 400.</div>
+        <div class="metric">Docker build and smoke test pass in GitHub Actions. CPU only so far; the GPU path is set up but not measured.</div>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">pytest</span></div>
       </div>
-
       <div class="card">
-        <h3><a href="https://github.com/Abdulbaasit98/lora-benchmark">LoRA rank sweep on Korean news topic classification</a></h3>
-        <p>Fine-tuned klue/roberta-base on KLUE-YNAT (7 topics) with LoRA on the query and value projections, at ranks 4, 8 and 16, three seeds each, on an NVIDIA L4. The validation split (9,107 headlines) is used as the test set because the test labels are not public.</p>
+        <h3><a href="https://github.com/Abdulbaasit98/diabetes-risk-predictor" data-ko="당뇨병 위험 예측: MLOps 서비스">Diabetes Risk Predictor: MLOps service</a></h3>
+        <p data-ko="노트북 모델을 API 서비스로 만들었습니다. 학습과 서빙이 같은 전처리 파이프라인을 써서 학습·서빙 불일치를 막고, Pydantic으로 모든 요청을 검증합니다.">Took a notebook model to a served API. Training and serving share one preprocessing pipeline, which prevents training/serving skew. Pydantic validates every request before it reaches the model.</p>
+        <div class="metric">10-test suite, with CI/CD on GitHub Actions. Model metrics are saved to metrics.json and checked by tests.</div>
+        <div class="tags"><span class="tag">scikit-learn</span><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span></div>
+      </div>
+    </div>
+    <h3 class="group-title" data-ko="LLM·에이전트·미세조정">LLM, Agents &amp; Fine-tuning</h3>
+    <div class="grid">
+      <div class="card">
+        <h3><a href="https://github.com/Abdulbaasit98/rag-cv-papers" data-ko="CV 논문 RAG 검색">RAG retrieval baseline over CV papers</a></h3>
+        <p data-ko="CV 논문 14편, 질문 52개로 TF-IDF와 직접 구현한 BM25를 비교했습니다. LangGraph 에이전트가 검색 결과를 평가하고 부족하면 질문을 다시 씁니다. Claude가 인용과 함께 답하고, 주장 단위로 근거를 검증합니다.">Retrieval over 14 computer vision papers with 120-word chunks and 30-word overlap, compared on 52 hand-written questions: TF-IDF and a from-scratch BM25. A LangGraph agent grades the retrieved passages and rewrites the query when they are not enough. Claude answers from the top passages with bracketed citations. A faithfulness check splits each answer into claims and checks them against the cited passages. Embedding-based retrieval is the next step.</p>
+        <div class="metric">Paper-level Recall@5: TF-IDF 0.94, BM25 0.96.</div>
+        <div class="metric">Chunk-level Recall@5: TF-IDF 0.56, BM25 0.60. Finding the right passage is still the hard part.</div>
+        <div class="metric">LangGraph agent (TF-IDF with grade and rewrite): chunk-level Recall@5 0.67 vs 0.56 one-shot. It found the evidence in 6 questions the one-shot retriever missed and missed none it found. Small question set, so a point estimate.</div>
+        <div class="metric">Faithfulness on a 12-question sample: 97% of factual claims supported by their cited passages (same-family model as judge; small sample).</div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">TF-IDF</span><span class="tag">BM25</span><span class="tag">RAG</span><span class="tag">LangGraph</span><span class="tag">Claude API</span><span class="tag">Retrieval evaluation</span></div>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/Abdulbaasit98/lora-benchmark" data-ko="한국어 뉴스 주제 분류 LoRA rank 비교">LoRA rank sweep on Korean news topic classification</a></h3>
+        <p data-ko="klue/roberta-base를 KLUE-YNAT(7개 주제)에 LoRA로 미세조정하고 rank 4·8·16을 시드 3개씩 NVIDIA L4에서 비교했습니다. 테스트 레이블이 공개되지 않아 검증 세트(9,107개)를 테스트로 사용했습니다.">Fine-tuned klue/roberta-base on KLUE-YNAT (7 topics) with LoRA on the query and value projections, at ranks 4, 8 and 16, three seeds each, on an NVIDIA L4. The validation split (9,107 headlines) is used as the test set because the test labels are not public.</p>
         <div class="metric">Accuracy: rank 4 0.8699 ± 0.0007, rank 8 0.8710 ± 0.0021, rank 16 0.8716 ± 0.0017 (macro F1 0.869 to 0.871).</div>
         <div class="metric">The rank 4 to 16 difference is smaller than the seed spread, so there is no measurable gain from a larger rank. Rank 4 trains 0.67% of the parameters, 37% fewer than rank 16. A QLoRA comparison has not been run.</div>
         <div class="tags"><span class="tag">PyTorch</span><span class="tag">PEFT / LoRA</span><span class="tag">Transformers</span><span class="tag">KLUE</span><span class="tag">Experiment design</span></div>
       </div>
-
-
+      <div class="card">
+        <h3><a href="https://github.com/Abdulbaasit98/job-fit-studio" data-ko="job-fit-studio: 근거 기반 채용 적합도 분석">job-fit-studio: job-fit analyzer with an evidence gate</a></h3>
+        <p data-ko="이력서·문서·GitHub 저장소로 역량 코퍼스를 만들고 공고의 요구사항 충족도를 점수화합니다. 기준을 넘을 때만 자기소개서 초안을 작성해 Gmail 임시보관함에 저장합니다.">Builds a capability corpus from my resume, documents and GitHub repos, then scores each job posting by requirement coverage. Drafts a cover letter only when coverage passes the threshold, and saves it as a Gmail draft.</p>
+        <div class="metric">Below the threshold, it lists the missing requirements instead of writing an application.</div>
+        <div class="metric">59 tests. Ingestion, TF-IDF matching, LLM-grounded drafting (Claude or a local Ollama model) and Gmail draft creation are implemented.</div>
+        <div class="tags"><span class="tag">RAG</span><span class="tag">TF-IDF</span><span class="tag">Claude API</span><span class="tag">Ollama</span><span class="tag">Gmail API</span><span class="tag">Streamlit</span></div>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/Abdulbaasit98/shortform-harness" data-ko="숏폼 영상 생성 하네스">Short-form Video Generation Harness</a></h3>
+        <p data-ko="참고 영상에서 스타일 프로필을 추출하고 그에 맞는 세로형 영상을 생성하는 2단계 파이프라인. 구조 비교와 LLM 심사를 통과하지 못하면 수정 지시와 함께 다시 생성합니다.">A reusable two-phase pipeline. It turns reference videos into a style profile, then generates vertical videos that follow that profile. Each output is checked by a structural diff and an LLM referee, and failures are retried with revision instructions.</p>
+        <div class="metric">Cut timings come from PySceneDetect measurements. The LLM only fills in what cannot be measured.</div>
+        <div class="metric">Swap the reference videos and re-run the analysis, and generation adapts with no code changes.</div>
+        <div class="tags"><span class="tag">Gemini API</span><span class="tag">LLM-as-judge</span><span class="tag">ffmpeg</span><span class="tag">PySceneDetect</span></div>
+      </div>
+    </div>
+    <h3 class="group-title" data-ko="기초 실험">Foundations</h3>
+    <div class="grid">
+      <div class="card">
+        <h3><a href="https://github.com/Abdulbaasit98/rnn-mlflow" data-ko="문자 단위 RNN·LSTM·GRU 비교">Character-level RNN, LSTM and GRU comparison</a></h3>
+        <p data-ko="PyTorch로 문자 단위 RNN, LSTM, GRU를 학습하고 모든 실험을 MLflow로 기록했습니다.">Trained character-level RNN, LSTM and GRU models in PyTorch and tracked every run with MLflow.</p>
+        <div class="metric">LSTM perplexity 4.97 vs RNN 5.60.</div>
+        <div class="metric">31 automated tests.</div>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">MLflow</span><span class="tag">RNN</span><span class="tag">LSTM</span><span class="tag">GRU</span></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Inference latency</h2>
+    <h2 data-ko="추론 지연 시간">Inference latency</h2>
     <p style="color:var(--muted);margin-top:-12px;margin-bottom:24px">YOLOv8n, batch size 1, 640×640 input, NVIDIA L4. Lower is better.</p>
     <div class="chart" id="latency">
       <div class="bar-row"><span class="name">PyTorch FP32</span><div class="bar-track"><div class="bar-fill" style="--w:100%"></div></div><span class="val">7.47 ms</span></div>
@@ -239,7 +272,7 @@
 
 <section>
   <div class="wrap">
-    <h2>Research in progress</h2>
+    <h2 data-ko="진행 중인 연구">Research in progress</h2>
     <div class="grid">
 
       <div class="card">
@@ -264,7 +297,7 @@
 <section>
   <div class="wrap two">
     <div>
-      <h2>Experience</h2>
+      <h2 data-ko="경력">Experience</h2>
       <div class="timeline">
         <div class="item">
           <div class="when">Sep 2024 – Present</div>
@@ -295,7 +328,7 @@
     </div>
 
     <div>
-      <h2>Education</h2>
+      <h2 data-ko="학력">Education</h2>
       <div class="timeline">
         <div class="item">
           <div class="when">Expected Feb 2027</div>
@@ -309,7 +342,7 @@
         </div>
       </div>
 
-      <h2 style="margin-top:40px">Languages</h2>
+      <h2 style="margin-top:40px" data-ko="언어">Languages</h2>
       <div class="skills">
         <span>Uzbek (native)</span>
         <span>Korean (KIIP Level 4, TOPIK 3)</span>
@@ -321,7 +354,7 @@
 
 <section>
   <div class="wrap">
-    <h2>Skills</h2>
+    <h2 data-ko="기술">Skills</h2>
     <div class="skills">
       <span>Python</span><span>PyTorch</span><span>Ultralytics YOLO</span><span>ByteTrack</span>
       <span>ONNX Runtime</span><span>TensorRT (FP16)</span><span>OpenCV</span><span>FastAPI</span>
@@ -333,8 +366,8 @@
 
 <section>
   <div class="wrap">
-    <h2>Contact</h2>
-    <p class="intro" style="color:var(--muted)">Open to AI / ML / computer vision engineering roles, including internships and entry-level positions. Available to start as soon as possible, with flexibility around my thesis defense in January 2027.</p>
+    <h2 data-ko="연락처">Contact</h2>
+    <p class="intro" style="color:var(--muted)" data-ko="AI / ML / 컴퓨터 비전 엔지니어 직무(인턴·신입 포함)를 찾고 있습니다. 2027년 1월 논문 심사 일정에 맞춰 조정하며, 가능한 한 빨리 근무를 시작할 수 있습니다.">Open to AI / ML / computer vision engineering roles, including internships and entry-level positions. Available to start as soon as possible, with flexibility around my thesis defense in January 2027.</p>
     <div class="links" style="margin-top:18px">
       <a href="mailto:abduganiev.abdulbosit1998@gmail.com">abduganiev.abdulbosit1998@gmail.com</a>
       <a href="mailto:abdulbosit@seoultech.ac.kr">abdulbosit@seoultech.ac.kr</a>
@@ -503,6 +536,36 @@
 })();
 </script>
 
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  var langBtn = document.getElementById('langBtn');
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  function paintTheme() {
+    var light = root.getAttribute('data-theme') === 'light';
+    themeBtn.textContent = light ? '🌙 Dark' : '☀️ Light';
+  }
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next); save('theme', next); paintTheme();
+  });
+  paintTheme();
+
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-ko]'));
+  nodes.forEach(function (n) { n.setAttribute('data-en', n.textContent); });
+  function setLang(lang) {
+    nodes.forEach(function (n) { n.textContent = n.getAttribute(lang === 'ko' ? 'data-ko' : 'data-en'); });
+    root.setAttribute('lang', lang);
+    langBtn.textContent = lang === 'ko' ? 'English' : '한국어';
+    save('lang', lang);
+  }
+  langBtn.addEventListener('click', function () { setLang(root.getAttribute('lang') === 'ko' ? 'en' : 'ko'); });
+  if (load('lang') === 'ko') setLang('ko');
+})();
+</script>
 <script data-goatcounter="https://abdulbaasit98.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
