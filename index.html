@@ -129,11 +129,29 @@
     <div class="grid">
 
       <div class="card">
+        <h3><a href="https://github.com/Abdulbaasit98/anomaly-mvtec">Finding surface defects without defect labels (PatchCore-style, MVTec AD)</a></h3>
+        <p>Practice project on MVTec AD. Patch features from an ImageNet-pretrained Wide-ResNet-50-2 are stored in a memory bank, and each test image is scored by its most anomalous patch. The current version uses random subsampling instead of greedy coreset selection.</p>
+        <div class="metric">Bottle category (83 test images), Wide-ResNet-50-2 backbone, 50k-patch bank, 256 px input: image AUROC 1.00, pixel AUROC 0.987.</div>
+        <div class="metric">Only the bottle category has been run so far, and the coreset variant is not finished. These numbers are not a full MVTec AD benchmark and should not be compared with published PatchCore results. The remaining categories are still in progress.</div>
+        <div class="tags"><span class="tag">Anomaly detection</span><span class="tag">MVTec AD</span><span class="tag">PyTorch</span><span class="tag">Industrial vision</span></div>
+      </div>
+
+      <div class="card">
         <h3><a href="https://github.com/Abdulbaasit98/yolov8-onnx-tensorrt">YOLOv8 → ONNX & TensorRT</a></h3>
         <p>Exported YOLOv8n to ONNX and a TensorRT FP16 engine, then benchmarked accuracy and GPU latency on COCO val2017 (5,000 images).</p>
         <div class="metric">TensorRT FP16: 0.65 ms per image, 11.5× faster than PyTorch FP32 (7.47 ms) and 4.2× faster than ONNX Runtime CUDA (2.70 ms).</div>
         <div class="metric">mAP50-95 0.3733 vs 0.3738 for FP32, a loss of 0.0005. Measured on NVIDIA L4.</div>
         <div class="tags"><span class="tag">TensorRT</span><span class="tag">ONNX Runtime</span><span class="tag">YOLOv8</span><span class="tag">Benchmark</span></div>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://github.com/Abdulbaasit98/rag-cv-papers">RAG retrieval baseline over CV papers</a></h3>
+        <p>Retrieval over 14 computer vision papers with 120-word chunks and 30-word overlap, compared on 52 hand-written questions: TF-IDF and a from-scratch BM25. A LangGraph agent grades the retrieved passages and rewrites the query when they are not enough. Claude answers from the top passages with bracketed citations. A faithfulness check splits each answer into claims and checks them against the cited passages. Embedding-based retrieval is the next step.</p>
+        <div class="metric">Paper-level Recall@5: TF-IDF 0.94, BM25 0.96.</div>
+        <div class="metric">Chunk-level Recall@5: TF-IDF 0.56, BM25 0.60. Finding the right passage is still the hard part.</div>
+        <div class="metric">LangGraph agent (TF-IDF with grade and rewrite): chunk-level Recall@5 0.67 vs 0.56 one-shot. It found the evidence in 6 questions the one-shot retriever missed and missed none it found. Small question set, so a point estimate.</div>
+        <div class="metric">Faithfulness on a 12-question sample: 97% of factual claims supported by their cited passages (same-family model as judge; small sample).</div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">TF-IDF</span><span class="tag">BM25</span><span class="tag">RAG</span><span class="tag">LangGraph</span><span class="tag">Claude API</span><span class="tag">Retrieval evaluation</span></div>
       </div>
 
       <div class="card">
@@ -194,22 +212,13 @@
       </div>
 
       <div class="card">
-        <h3><a href="https://github.com/Abdulbaasit98/rag-cv-papers">RAG retrieval baseline over CV papers</a></h3>
-        <p>Retrieval over 14 computer vision papers with 120-word chunks and 30-word overlap, compared on 52 hand-written questions: TF-IDF and a from-scratch BM25. A LangGraph agent grades the retrieved passages and rewrites the query when they are not enough. Claude answers from the top passages with bracketed citations. A faithfulness check splits each answer into claims and checks them against the cited passages. Embedding-based retrieval is the next step.</p>
-        <div class="metric">Paper-level Recall@5: TF-IDF 0.94, BM25 0.96.</div>
-        <div class="metric">Chunk-level Recall@5: TF-IDF 0.56, BM25 0.60. Finding the right passage is still the hard part.</div>
-        <div class="metric">LangGraph agent (TF-IDF with grade and rewrite): chunk-level Recall@5 0.67 vs 0.56 one-shot. It found the evidence in 6 questions the one-shot retriever missed and missed none it found. Small question set, so a point estimate.</div>
-        <div class="metric">Faithfulness on a 12-question sample: 97% of factual claims supported by their cited passages (same-family model as judge; small sample).</div>
-        <div class="tags"><span class="tag">Python</span><span class="tag">TF-IDF</span><span class="tag">BM25</span><span class="tag">RAG</span><span class="tag">LangGraph</span><span class="tag">Claude API</span><span class="tag">Retrieval evaluation</span></div>
+        <h3><a href="https://github.com/Abdulbaasit98/lora-benchmark">LoRA rank sweep on Korean news topic classification</a></h3>
+        <p>Fine-tuned klue/roberta-base on KLUE-YNAT (7 topics) with LoRA on the query and value projections, at ranks 4, 8 and 16, three seeds each, on an NVIDIA L4. The validation split (9,107 headlines) is used as the test set because the test labels are not public.</p>
+        <div class="metric">Accuracy: rank 4 0.8699 ± 0.0007, rank 8 0.8710 ± 0.0021, rank 16 0.8716 ± 0.0017 (macro F1 0.869 to 0.871).</div>
+        <div class="metric">The rank 4 to 16 difference is smaller than the seed spread, so there is no measurable gain from a larger rank. Rank 4 trains 0.67% of the parameters, 37% fewer than rank 16. A QLoRA comparison has not been run.</div>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">PEFT / LoRA</span><span class="tag">Transformers</span><span class="tag">KLUE</span><span class="tag">Experiment design</span></div>
       </div>
 
-      <div class="card">
-        <h3>Industrial anomaly detection: PatchCore-style memory bank (in progress)</h3>
-        <p>Practice project on MVTec AD. Patch features from an ImageNet-pretrained Wide-ResNet-50-2 are stored in a memory bank, and each test image is scored by its most anomalous patch. The current version uses random subsampling instead of greedy coreset selection.</p>
-        <div class="metric">Bottle category (83 test images), Wide-ResNet-50-2 backbone, 50k-patch bank, 256 px input: image AUROC 1.00, pixel AUROC 0.987.</div>
-        <div class="metric">Only the bottle category has been run so far, and the coreset variant is not finished. These numbers are not a full MVTec AD benchmark and should not be compared with published PatchCore results. The remaining categories are still in progress.</div>
-        <div class="tags"><span class="tag">Anomaly detection</span><span class="tag">MVTec AD</span><span class="tag">PyTorch</span><span class="tag">Industrial vision</span></div>
-      </div>
 
     </div>
   </div>
