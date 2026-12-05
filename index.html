@@ -331,6 +331,13 @@
     <h3 class="group-title" data-ko="LLM·에이전트·미세조정">LLM, Agents &amp; Fine-tuning</h3>
     <div class="grid">
       <div class="card">
+        <h3><a href="https://github.com/Abdulbaasit98/vlm-vs-yolo" data-ko="VLM vs YOLO: 객체 존재 질문 비교">VLM vs YOLO on yes/no object questions</a></h3>
+        <p data-ko="COCO 이미지 300장에서 사람·자동차·버스·트럭이 있는지 Qwen2-VL-2B와 YOLOv8n에 묻고, 정답 레이블과 비교해 정밀도·재현율·F1, 지연 시간, 오류 사례를 분석했습니다.">Asked Qwen2-VL-2B and YOLOv8n whether a person, car, bus or truck is in each of 300 COCO images, then compared both against the labels: precision, recall and F1, latency, and every error.</p>
+        <div class="metric" data-ko="오답 수(1,200개 답 중): VLM 25개, YOLO 31개. person F1: VLM 0.982, YOLO 0.966.">Wrong answers out of 1,200: VLM 25, YOLO 31. Person F1: VLM 0.982 vs YOLO 0.966.</div>
+        <div class="metric" data-ko="두 모델의 오류는 거의 겹치지 않습니다(YOLO만 22, VLM만 16, 둘 다 9). 하지만 VLM은 이미지당 약 161배 느립니다(T4).">Their errors barely overlap (YOLO only 22, VLM only 16, both 9), but the VLM is about 161× slower per image on a T4.</div>
+        <div class="tags"><span class="tag">VLM</span><span class="tag">Qwen2-VL</span><span class="tag">YOLOv8</span><span class="tag">Error analysis</span></div>
+      </div>
+      <div class="card">
         <h3><a href="https://github.com/Abdulbaasit98/rag-cv-papers" data-ko="CV 논문 RAG 검색">RAG retrieval baseline over CV papers</a></h3>
         <p data-ko="CV 논문 14편, 질문 52개로 TF-IDF와 직접 구현한 BM25를 비교했습니다. LangGraph 에이전트가 검색 결과를 평가하고 부족하면 질문을 다시 씁니다. Claude가 인용과 함께 답하고, 주장 단위로 근거를 검증합니다.">Retrieval over 14 computer vision papers with 120-word chunks and 30-word overlap, compared on 52 hand-written questions: TF-IDF and a from-scratch BM25. A LangGraph agent grades the retrieved passages and rewrites the query when they are not enough. Claude answers from the top passages with bracketed citations. A faithfulness check splits each answer into claims and checks them against the cited passages. Embedding-based retrieval is the next step.</p>
         <div class="metric" data-ko="논문 단위 Recall@5: TF-IDF 0.94, BM25 0.96.">Paper-level Recall@5: TF-IDF 0.94, BM25 0.96.</div>
