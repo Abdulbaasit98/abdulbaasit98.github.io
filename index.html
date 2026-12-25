@@ -190,7 +190,7 @@
     <div class="avatar-wrap fade-up"><img class="avatar" src="avatar.jpg" alt="Abdulvosit Abduganiev" width="112" height="112"><span class="det-box" aria-hidden="true"></span><span class="det-label" aria-hidden="true">person 0.99</span><span class="scan" aria-hidden="true"></span></div>
     <h1 class="fade-up" data-ko="압둘보싯 (Abdulvosit Abduganiev)">Abdulvosit Abduganiev</h1>
     <div class="role fade-up d1" data-ko="석사과정 · AI / 컴퓨터 비전 엔지니어">M.S. Candidate · AI / Computer Vision Engineer</div>
-    <p class="intro fade-up d2" data-ko="탐지·추적(YOLOv8), ONNX·TensorRT 추론 최적화, 서빙 API까지 컴퓨터 비전 시스템을 모델부터 배포까지 만듭니다. 서울과학기술대학교에서 3D Gaussian Splatting을 연구하고 있습니다.">I build computer vision systems from model to deployment: detection and tracking with YOLOv8, ONNX and TensorRT inference, and serving APIs. My research is in 3D Gaussian Splatting at Seoul National University of Science and Technology (SeoulTech).</p>
+    <p class="intro fade-up d2" data-ko="탐지·추적(YOLOv8), ONNX·TensorRT 추론 최적화, C++ 추론, 서빙 API까지 컴퓨터 비전 시스템을 모델부터 배포까지 만듭니다. 서울과학기술대학교에서 3D Gaussian Splatting을 연구하고 있습니다.">I build computer vision systems from model to deployment: detection and tracking with YOLOv8, ONNX and TensorRT inference, C++ inference, and serving APIs. My research is in 3D Gaussian Splatting at Seoul National University of Science and Technology (SeoulTech).</p>
     <div class="stats fade-up d2">
       <div class="stat"><b>0.974</b><span data-ko="MVTec AD 15/15 평균 AUROC">MVTec AD 15/15 mean AUROC</span></div>
       <div class="stat"><b>11.5×</b><span data-ko="TensorRT FP16 가속, 정확도 유지">TensorRT FP16 speed-up, same mAP</span></div>
@@ -313,6 +313,13 @@
         <div class="metric" data-ko="TensorRT FP16: 이미지당 0.65 ms로 PyTorch FP32(7.47 ms)보다 11.5배, ONNX Runtime CUDA(2.70 ms)보다 4.2배 빠릅니다.">TensorRT FP16: 0.65 ms per image, 11.5× faster than PyTorch FP32 (7.47 ms) and 4.2× faster than ONNX Runtime CUDA (2.70 ms).</div>
         <div class="metric" data-ko="mAP50-95 0.3733(FP32 0.3738), 손실 0.0005. NVIDIA L4에서 측정.">mAP50-95 0.3733 vs 0.3738 for FP32, a loss of 0.0005. Measured on NVIDIA L4.</div>
         <div class="tags"><span class="tag">TensorRT</span><span class="tag">ONNX Runtime</span><span class="tag">YOLOv8</span><span class="tag">Benchmark</span></div>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/Abdulbaasit98/yolov8-cpp-inference" data-ko="C++ YOLOv8 추론 (OpenCV + ONNX Runtime)">YOLOv8 inference in C++ (OpenCV + ONNX Runtime)</a></h3>
+        <p data-ko="C++17 CLI 앱으로 YOLOv8 ONNX 모델을 CPU 또는 CUDA에서 실행합니다. 레터박스, 디코딩, 클래스별 NMS, 박스 복원을 표준 라이브러리만으로 직접 구현했고 CMake로 빌드합니다.">A C++17 command-line app that runs a YOLOv8 ONNX model on CPU or CUDA. Letterbox, decoding, per-class NMS and box rescaling are written from scratch with the standard library only, built with CMake.</p>
+        <div class="metric" data-ko="Ultralytics Python 결과와 동일: bus·zidane 이미지에서 입력 텐서 차이 0, 예측 설정 검출 5/5·3/3 일치, 검증 설정 검출 284/284·300/300 일치.">Matches Ultralytics' Python output: identical input tensors on bus and zidane images, 5/5 and 3/3 detections at predict settings, 284/284 and 300/300 at validation settings.</div>
+        <div class="metric" data-ko="한계: 배치 1, 640×640 고정 입력. CUDA 경로는 아직 I/O 바인딩 없이 매번 호스트 메모리에서 복사합니다.">Limits: batch size 1 and a fixed 640×640 input. The CUDA path still copies input from host memory on every call (no I/O binding yet).</div>
+        <div class="tags"><span class="tag">C++17</span><span class="tag">ONNX Runtime</span><span class="tag">OpenCV</span><span class="tag">CMake</span></div>
       </div>
       <div class="card">
         <h3><a href="https://github.com/Abdulbaasit98/yolov8-serving" data-ko="YOLOv8 탐지 서비스">YOLOv8 Detection Service</a></h3>
@@ -695,7 +702,18 @@
     save('lang', lang);
   }
   langBtn.addEventListener('click', function () { setLang(root.getAttribute('lang') === 'ko' ? 'en' : 'ko'); });
-  if (load('lang') === 'ko') setLang('ko');
+  // Saved choice wins. Otherwise visitors from Korean job sites (?ref=) or with a Korean browser get Korean.
+  (function () {
+    var saved = load('lang');
+    if (saved) { if (saved === 'ko') setLang('ko'); return; }
+    var ref = (location.search.match(/[?&]ref=([^&]+)/) || [])[1] || '';
+    var nav = (navigator.language || '').toLowerCase();
+    if (/^(saramin|wanted|kowork|jobkorea|linkareer)$/i.test(ref) || nav.indexOf('ko') === 0) {
+      nodes.forEach(function (n) { n.textContent = n.getAttribute('data-ko'); });
+      root.setAttribute('lang', 'ko');
+      langBtn.textContent = 'English';
+    }
+  })();
 })();
 </script>
 <script>
